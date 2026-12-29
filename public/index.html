@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101727">
+  <meta name="description" content="Um desafio de adivinhação com três dificuldades e sorteio em Python.">
+  <title>Jogo de Adivinhação | Guilherme Crispim</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/script.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="Jogo de Adivinhação"><span class="brand-icon">?</span> Adivinha</a><a class="source" href="https://github.com/GuiCrispim07/Jogo_de_Adivinhacao" target="_blank" rel="noopener noreferrer">Código-fonte ↗</a></header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">JOGO EM PYTHON</p><h1>Qual é o número?</h1><p class="subtitle">Escolha a dificuldade, dê seu palpite e desafie a sorte.</p></div>
+      <div class="hero-art" aria-hidden="true"><span class="float digit-one">4</span><span class="float digit-two">8</span><span class="float digit-three">12</span><span class="mystery">?</span></div>
+    </section>
+    <div class="game-layout">
+      <section class="play-panel panel" aria-labelledby="game-title">
+        <div class="panel-header"><h2 id="game-title">Nova rodada</h2><span id="round" class="round">Rodada 1</span></div>
+        <h3 class="step">Dificuldade</h3>
+        <div class="levels" id="levels" role="group" aria-label="Dificuldade">
+          <button data-level="easy" aria-pressed="true" class="level active"><span class="bars easy"><i></i><i></i><i></i></span><strong>Fácil</strong><small>1 a 5</small></button>
+          <button data-level="medium" aria-pressed="false" class="level"><span class="bars medium"><i></i><i></i><i></i></span><strong>Médio</strong><small>1 a 10</small></button>
+          <button data-level="hard" aria-pressed="false" class="level"><span class="bars hard"><i></i><i></i><i></i></span><strong>Difícil</strong><small>1 a 20</small></button>
+        </div>
+        <h3 class="step guess-label">Seu palpite <span id="range">1–5</span></h3>
+        <div id="numbers" class="number-grid" role="group" aria-label="Selecione seu palpite"></div>
+        <div class="actions"><button id="submit" class="primary" disabled>Confirmar palpite</button><button id="next" class="secondary" hidden>Jogar novamente ↻</button></div>
+        <p id="instruction" class="hint">Você tem um palpite por rodada. Boa sorte!</p>
+        <p id="error" class="error" role="alert"></p>
+      </section>
+      <aside class="sidebar">
+        <section class="panel reveal" aria-labelledby="reveal-title">
+          <h2 id="reveal-title">Número secreto</h2>
+          <div id="secret" class="secret" aria-live="polite"><span id="secret-number">?</span></div>
+          <h3 id="outcome" role="status">Será que você acerta?</h3>
+          <p id="message" class="muted">O número sorteado será revelado após seu palpite.</p>
+        </section>
+        <section class="panel stats-panel" aria-label="Seu desempenho">
+          <div class="panel-header"><h2>Seu desempenho</h2><button id="reset-stats" class="text-btn">Zerar</button></div>
+          <div class="stats"><div><span>Partidas</span><strong id="plays">0</strong></div><div><span>Acertos</span><strong id="wins">0</strong></div><div><span>Aproveitamento</span><strong id="rate">0%</strong></div></div>
+          <div class="progress" role="progressbar" aria-label="Percentual de acertos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress"></span></div>
+          <div id="streak" class="streak">Sequência atual: 0</div>
+        </section>
+      </aside>
+    </div>
+    <section class="panel recent"><div class="panel-header"><h2>Últimas partidas</h2><span class="muted">Histórico local</span></div><div id="recent"></div></section>
+    <footer>Desenvolvido por <strong>Guilherme Crispim</strong><span>Python · HTML · CSS · JavaScript</span></footer>
+  </main>
+</body>
+</html>
